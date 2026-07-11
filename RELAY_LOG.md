@@ -152,3 +152,7 @@ review: doc-only window verified; 31/31 green, ROADMAP 5/5 drained; refreshed co
 ## 2026-07-01 23:25 — reviewer (claude-fable-5, relay-loop)
 
 Fable recheck (genuine Fable, not standin): empty window, gaming-scan clean since 0624, 31/31 green, all 5 closures (d0e9/c353/1af4/df4e/f103) independently confirmed; fixed stale ARCHITECTURE/README/CLAUDE still documenting shipped items as open gaps [id:d0e9,c353,1af4,df4e,f103]
+
+## 2026-07-11 13:31 — reviewer (claude-opus-4-8, fable-standin, relay-loop)
+
+review: verified zkm-notmuch clean — sole diff-window commit was a pure ledger-archival chore; 31/31 tests green, 0 open items, no gaming flags
