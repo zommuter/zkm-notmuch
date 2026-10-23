@@ -13,10 +13,17 @@ alternatives. See `ROADMAP.md` for the executor-facing task queue.
 
 ```bash
 uv sync                  # dev env (Python 3.11+); installs zkm editable from ../..
-uv run pytest            # full suite — hermetic, no live notmuch (subprocess mocked)
+                         # plus the `[dependency-groups] dev` group (pytest only)
+uv sync --extra dev      # adds the `[project.optional-dependencies] dev` extra (ruff)
+uv run pytest            # full suite -- hermetic, no live notmuch (subprocess mocked)
 uv run pytest -k <expr>  # one test / one roadmap item's done-check
 uv run ruff check <changed files>   # lint (line-length 100, py311 target)
 ```
+
+**Gotcha:** dev deps are declared TWICE -- a `dev` extra (pytest>=8, ruff>=0.4) and a
+`dev` dependency-group (pytest>=9.0.3). `uv sync` installs only the group, so a plain
+`uv sync` leaves no venv-pinned `ruff` and `uv run ruff` silently falls through to
+whatever `ruff` is on PATH. Tracked as ROADMAP `id:0eb9`.
 
 This repo is a **dev plugin repo** living at `~/src/zkm/plugins/zkm-notmuch/`
 inside the zkm core checkout (gitignored by core, own git history, own tags).
@@ -75,9 +82,10 @@ the same commit and tag `vX.Y.Z` (bump-and-tag rule).
   since f103, 2026-06-24); the md *body* is single-producer (zkm-eml's). Never
   write the body from this plugin.
 
-**Current state (see ROADMAP.md):** all 5 roadmap items shipped — `plugin.yaml`
-declares `kind: amender` (d0e9, auto-run after eml converts) and `convert()`
-declares `created` (c353, batch-scoped emits).
+- Both ends of that contract are wired here and must stay wired: `plugin.yaml`
+  declares `kind: amender` (so core auto-runs this plugin after eml converts) and
+  `convert()` declares `created` (so those auto-runs are batch-scoped). Item status
+  lives in `ROADMAP.md`, never here.
 
 ## Config
 
@@ -108,7 +116,7 @@ Non-secret config lives in `<store>/zkm-config.yaml` under the plugin's section
 - Keep `zkm` dep pin (`>=0.4,<1.0`) honest: if you start using a new core API,
   raise the floor.
 
-## Relay contract <!-- relay-executor contract v6 -->
+## Relay contract <!-- relay-executor contract v26 -->
 
 This repo is managed by a reviewer/executor relay. Load `/relay executor` before
 working on any item, then follow its rules exactly.
