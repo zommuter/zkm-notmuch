@@ -53,7 +53,7 @@ zkm convert notmuch
 
 ```bash
 cd plugins/zkm-notmuch
-uv sync --extra dev
+uv sync
 uv run pytest
 ```
 

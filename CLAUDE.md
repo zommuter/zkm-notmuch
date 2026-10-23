@@ -13,17 +13,14 @@ alternatives. See `ROADMAP.md` for the executor-facing task queue.
 
 ```bash
 uv sync                  # dev env (Python 3.11+); installs zkm editable from ../..
-                         # plus the `[dependency-groups] dev` group (pytest only)
-uv sync --extra dev      # adds the `[project.optional-dependencies] dev` extra (ruff)
+                         # plus the `[dependency-groups] dev` group (pytest, ruff)
 uv run pytest            # full suite -- hermetic, no live notmuch (subprocess mocked)
 uv run pytest -k <expr>  # one test / one roadmap item's done-check
 uv run ruff check <changed files>   # lint (line-length 100, py311 target)
 ```
 
-**Gotcha:** dev deps are declared TWICE -- a `dev` extra (pytest>=8, ruff>=0.4) and a
-`dev` dependency-group (pytest>=9.0.3). `uv sync` installs only the group, so a plain
-`uv sync` leaves no venv-pinned `ruff` and `uv run ruff` silently falls through to
-whatever `ruff` is on PATH. Tracked as ROADMAP `id:0eb9`.
+Dev deps are declared once, in `[dependency-groups] dev` (pytest, ruff), so a plain
+`uv sync` installs both and `uv run ruff` uses the venv copy.
 
 This repo is a **dev plugin repo** living at `~/src/zkm/plugins/zkm-notmuch/`
 inside the zkm core checkout (gitignored by core, own git history, own tags).
