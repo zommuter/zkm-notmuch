@@ -156,3 +156,7 @@ Fable recheck (genuine Fable, not standin): empty window, gaming-scan clean sinc
 ## 2026-07-11 13:31 — reviewer (claude-opus-4-8, fable-standin, relay-loop)
 
 review: verified zkm-notmuch clean — sole diff-window commit was a pure ledger-archival chore; 31/31 tests green, 0 open items, no gaming flags
+
+## 2026-10-23 15:40 -- handoff (claude-opus-5, fable-standin, relay-loop)
+
+handoff C1-C4: contract pointer v6->v26 + stale status line dropped, surface id:9023 laned [INPUT - access] @manual (public-remote push is owner-only), new [ROUTINE] id:0eb9 (duplicated dev dep declaration) with 3 verified-RED specs, 2 @manual BDD scenarios for the f103 retraction journey, 1 REVIEW_ME box; 31 green / 3 expected-red [id:9023,0eb9]
