@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import inspect
 import subprocess
+import tomllib
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -208,3 +209,66 @@ def test_f103_user_authored_tag_is_not_retracted(tmp_path):  # roadmap:f103
     tags = frontmatter.load(md).metadata["tags"]
     assert "keepme" in tags, "user-authored tag must never be retracted by notmuch"
     assert "bill" in tags
+
+
+# ---------------------------------------------------------------------------
+# 0eb9 — one dev-dependency declaration, not two
+# ---------------------------------------------------------------------------
+#
+# RED at handoff (2026-10-23): pyproject declares dev deps twice, and the two
+# declarations disagree on the pytest floor. `uv sync` installs ONLY the
+# dependency-group, so a fresh dev env has no venv-pinned ruff and the
+# documented `uv run ruff check` falls through to whatever ruff is on PATH.
+# The spec picks `[dependency-groups] dev` as the single survivor — a judgment
+# call recorded in REVIEW_ME.md, because dropping the published `dev` extra is
+# a (dev-only) package-metadata change.
+
+
+def _pyproject() -> dict:
+    return tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+
+
+def _group_names(specs: list[str]) -> set[str]:
+    """Bare distribution names from PEP 508-ish requirement strings."""
+    out = set()
+    for spec in specs:
+        name = spec.split(";")[0].strip()
+        for sep in (">=", "<=", "==", "!=", "~=", ">", "<", "["):
+            name = name.split(sep)[0]
+        out.add(name.strip().lower())
+    return out
+
+
+def test_0eb9_dev_deps_declared_once():  # roadmap:0eb9
+    data = _pyproject()
+    extras = data.get("project", {}).get("optional-dependencies", {})
+    groups = data.get("dependency-groups", {})
+    assert "dev" in groups, "the dependency-group is the intended survivor"
+    assert "dev" not in extras, (
+        "dev deps must be declared in exactly ONE place; a `dev` extra AND a `dev` "
+        "dependency-group drift apart (pytest>=8 vs pytest>=9.0.3 at handoff)"
+    )
+
+
+def test_0eb9_dev_group_carries_pytest_and_ruff():  # roadmap:0eb9
+    groups = _pyproject().get("dependency-groups", {})
+    names = _group_names(groups.get("dev", []))
+    # Both tools are documented in CLAUDE.md's Commands block, so a plain
+    # `uv sync` must install both.
+    assert "pytest" in names, f"dev group must pin pytest; got {sorted(names)}"
+    assert "ruff" in names, (
+        f"dev group must pin ruff so `uv run ruff check` uses the venv copy; got "
+        f"{sorted(names)}"
+    )
+
+
+def test_0eb9_docs_do_not_instruct_extra_dev():  # roadmap:0eb9
+    # Doc-drift guard: once the extra is gone, `uv sync --extra dev` is a command
+    # that fails, so no doc may still prescribe it.
+    offenders = []
+    for rel in ("README.md", "CLAUDE.md"):
+        text = (REPO_ROOT / rel).read_text(encoding="utf-8")
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            if "--extra dev" in line:
+                offenders.append(f"{rel}:{lineno}: {line.strip()}")
+    assert not offenders, "docs still instruct `--extra dev`:\n" + "\n".join(offenders)
