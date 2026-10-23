@@ -3,4 +3,19 @@
 Judgment calls encoded in red tests — confirm or correct the interpretation.
 Max ~10 open boxes; the reviewer prunes resolved ones each review turn.
 
-_No open items._
+- [ ] **Which `dev` declaration survives?** (id:0eb9)
+  `pyproject.toml` declares dev deps twice: a `[project.optional-dependencies] dev`
+  extra (`pytest>=8`, `ruff>=0.4`) and a `[dependency-groups] dev` group
+  (`pytest>=9.0.3`). `uv sync` installs only the group, so a fresh dev env has no
+  venv-pinned `ruff` (measured 2026-10-23: `ruff` is absent from `.venv/bin`, and
+  `uv run --no-sync ruff --version` answered 0.16.6 from outside the venv) -- the
+  `uv run ruff check` line in CLAUDE.md silently lints with an unpinned tool.
+  **The RED spec picks the dependency-GROUP and drops the extra**, because `uv sync`
+  with no flags is what every doc and every relay child actually runs. The cost: the
+  published wheel loses its `dev` extra, so `pip install zkm-notmuch[dev]` would stop
+  resolving. That is dev-only metadata and no known consumer uses it, but it IS a
+  public-metadata change, so confirm or invert before an executor picks the item up.
+  Inverting means: delete the group, keep the extra, and change the docs to
+  `uv sync --extra dev` throughout (which also needs
+  `tests/test_roadmap_specs.py::test_0eb9_docs_do_not_instruct_extra_dev` rewritten
+  the other way round).

@@ -48,3 +48,20 @@ Feature: Merge notmuch tags into zkm mail frontmatter
     When I run "zkm convert eml" and new mail files are created
     Then zkm runs the notmuch amender automatically afterwards
     And "zkm convert eml --no-amenders" skips it
+
+  @manual
+  Scenario: A tag removed in notmuch disappears from frontmatter
+    Given a message whose frontmatter tags include "bill" and "urgent", both put
+      there by a previous "zkm convert notmuch"
+    When I remove the "urgent" tag in notmuch ("notmuch tag -urgent id:<message-id>")
+    And I run "zkm convert notmuch"
+    Then the md file's frontmatter tags no longer include "urgent"
+    And they still include "bill"
+    And "<md>.amendments.json" records the retraction against the notmuch producer
+
+  @manual
+  Scenario: A hand-written tag survives a notmuch sweep that omits it
+    Given a message whose frontmatter tags include "keepme", added by hand and never
+      emitted by notmuch
+    When I run "zkm convert notmuch" with a notmuch tag set that does not contain "keepme"
+    Then the md file's frontmatter tags still include "keepme"
