@@ -160,3 +160,9 @@ review: verified zkm-notmuch clean — sole diff-window commit was a pure ledger
 ## 2026-10-23 15:40 -- handoff (claude-opus-5, fable-standin, relay-loop)
 
 handoff C1-C4: contract pointer v6->v26 + stale status line dropped, surface id:9023 laned [INPUT - access] @manual (public-remote push is owner-only), new [ROUTINE] id:0eb9 (duplicated dev dep declaration) with 3 verified-RED specs, 2 @manual BDD scenarios for the f103 retraction journey, 1 REVIEW_ME box; 31 green / 3 expected-red [id:9023,0eb9]
+
+## 2026-10-23 -- executor (sonnet)
+
+Worked id:0eb9 -- dev deps now declared once in [dependency-groups] dev (pytest>=9.0.3, ruff>=0.4); dev extra dropped; README/CLAUDE.md updated; uv.lock hand-edited because `uv lock` cannot resolve editable ../.. from a relay worktree (re-run `uv lock` in the main checkout to confirm no diff).
+Friction: tests/test_consistency.py::test_version_sync_across_declaration_sites fails PRE-EXISTING (pyproject 0.4.1 vs plugin.yaml/convert.py 0.4.0), unrelated to this item; 3 specs for 0eb9 green, 33 pass total.
+refactor: none needed -- config-only change.
