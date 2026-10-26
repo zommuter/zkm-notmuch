@@ -166,3 +166,7 @@ handoff C1-C4: contract pointer v6->v26 + stale status line dropped, surface id:
 Worked id:0eb9 -- dev deps now declared once in [dependency-groups] dev (pytest>=9.0.3, ruff>=0.4); dev extra dropped; README/CLAUDE.md updated; uv.lock hand-edited because `uv lock` cannot resolve editable ../.. from a relay worktree (re-run `uv lock` in the main checkout to confirm no diff).
 Friction: tests/test_consistency.py::test_version_sync_across_declaration_sites fails PRE-EXISTING (pyproject 0.4.1 vs plugin.yaml/convert.py 0.4.0), unrelated to this item; 3 specs for 0eb9 green, 33 pass total.
 refactor: none needed -- config-only change.
+
+## 2026-10-26 12:05 -- reconcile (auto/human, non-strong by design -- id:c500)
+
+reconcile integrate: chore: id:0eb9: declare dev deps once in [dependency-groups] dev (pytest, ruff); drop dev extra
