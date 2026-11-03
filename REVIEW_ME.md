@@ -55,6 +55,17 @@ Max ~10 open boxes; the reviewer prunes resolved ones each review turn.
   did NOT file another re-sync item: `id:bed9` ships `tools/sync-version.py` instead, so your
   remaining decision is one line -- `release_hook = "python tools/sync-version.py"` in
   `[repos.zkm-notmuch]` -- rather than inventing the command text.
+  **UPDATE 2026-11-03 (third reviewer pass) -- it recurred a THIRD time, exactly as predicted,
+  and the propagator now exists so your one line is the only thing left.** `id:bed9`'s
+  integrate bumped `pyproject.toml` to `0.6.0` (`76d3d74`) after the close, leaving the three
+  secondary sites at `0.5.1`; the guard was RED at that tip (`assert '0.6.0' == '0.5.1'`,
+  measured `1 failed, 34 passed`). I re-synced it by RUNNING the shipped propagator
+  (`python3 tools/sync-version.py`, commit `c34f9af`, now `35 passed`), which also confirms
+  the tool works on the real tree and not only in its `tmp_path` fixture. The loop is NOT
+  closed: whatever bump this review's integrate mints will break the guard a fourth time,
+  because the hook is the only thing that runs inside the bump commit. Nothing in this repo
+  can fix that -- `~/.config/relay/relay.toml` is yours. Verbatim line to paste into
+  `[repos.zkm-notmuch]`: `release_hook = "python3 tools/sync-version.py"`.
 
 - [ ] **The inbound `id:9023` TODO line is 1292 chars and trips three conformance rules**
   `TODO.md:4` was adopted verbatim from `routed:41c7` and now reports
@@ -66,4 +77,4 @@ Max ~10 open boxes; the reviewer prunes resolved ones each review turn.
   into `docs/ledger-notes/9023.md` would clear all three at once; I left it alone because
   rewriting an adopted inbound access item's text is your call, not a reviewer's.
 
-- [ ] **57 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-11-03; ids: id:ddb9, id:8206, id:9023, id:2d17, id:a760, id:ba95, id:c074, id:e839, id:6d7e, id:de8d, id:abe7, id:47d7, id:d782, id:95b7, id:a78a, id:678e; 38 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
+- [ ] **59 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-11-03; ids: id:ddb9, id:8206, id:9023, id:2d17, id:6ed1, id:2147, id:a760, id:ba95, id:c074, id:e839, id:6d7e, id:de8d, id:abe7, id:47d7, id:d782, id:95b7, id:a78a, id:678e; 39 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
