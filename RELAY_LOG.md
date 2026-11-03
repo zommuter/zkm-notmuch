@@ -200,3 +200,9 @@ review window relay-ckpt-20261103-1233..HEAD (8 commits, 10 files, +43/-29). id:
 ## 2026-11-03 13:58 -- reviewer (claude-opus-5, fable-standin, relay-loop)
 
 review: id:0387 verified green (3 version literals only, no test touched, no superset of ARCHITECTURE D5) but the guard is RED again at HEAD -- d1a1238 bumped pyproject.toml alone 25 s AFTER the close in the SAME integrate, so no hand re-sync can close green; promoted [ROUTINE] id:bed9 (tools/sync-version.py, release_hook contract) instead of a second re-sync; 33 passed/1 failed with PYTHONPATH=src, ruff clean, BDD tier SKIPPED (7 @manual scenarios, no runner) [id:0387,bed9]
+
+## 2026-11-03 -- executor (claude-sonnet-5-5)
+
+Worked id:bed9 -- shipped tools/sync-version.py (reads pyproject.toml project.version, rewrites plugin.yaml, src/zkm_notmuch/plugin.yaml and PLUGIN_VERSION in convert.py, prints each changed repo-relative path, idempotent, ignores the two release_hook positional args, never writes pyproject.toml) plus tests/test_sync_version.py; ran it once so the two consistency guards are green again (35 passed with PYTHONPATH=src, ruff clean on new files). Owner still needs to record the release_hook command `python3 tools/sync-version.py` in ~/.config/relay/relay.toml.
+Friction: ruff flagged shebang/executable-bit and subprocess check= on first pass; fixed. Context-budget check not run (short unit).
+refactor: none needed -- new standalone script, nothing existing to clean up.
