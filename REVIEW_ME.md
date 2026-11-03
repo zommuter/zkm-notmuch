@@ -45,6 +45,16 @@ Max ~10 open boxes; the reviewer prunes resolved ones each review turn.
   runs after the manifest edit and whose printed paths land in the same bump commit
   (relay conventions.md, routed:bd37). I did not write that key: it lives outside this
   repo and the command text is your call. Filed to the cross-project inbox 2026-11-03.
+  **UPDATE 2026-11-03 (second reviewer pass) -- the ordering is worse than "it recurs on
+  every bump": the bump fires AFTER the close inside ONE integrate, so no hand re-sync item
+  can ever close green.** Measured: `a22cb2d` (13:36:08) synced the three secondary sites to
+  `0.4.2` and the suite read `34 passed`; `d1a1238` (13:36:33, same integrate,
+  `chore(release): v0.5.0`) then moved `pyproject.toml` alone, and at HEAD the guard fails
+  `assert '0.5.0' == '0.4.2'` (measured `1 failed, 33 passed`). The integrate's own CHANGELOG
+  line ("34 passed") was true at merge and false 25 seconds later at its own tip. I therefore
+  did NOT file another re-sync item: `id:bed9` ships `tools/sync-version.py` instead, so your
+  remaining decision is one line -- `release_hook = "python tools/sync-version.py"` in
+  `[repos.zkm-notmuch]` -- rather than inventing the command text.
 
 - [ ] **The inbound `id:9023` TODO line is 1292 chars and trips three conformance rules**
   `TODO.md:4` was adopted verbatim from `routed:41c7` and now reports
