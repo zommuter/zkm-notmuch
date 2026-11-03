@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.6.1 -- 2026-11-03
+
+- review: id:bed9 verified green (tools/sync-version.py rewrites exactly the 3 ARCHITECTURE-D5 sites, idempotent, never writes pyproject.toml; new test only, no spec weakened, gaming-scan clean) but the guard was RED at HEAD for the THIRD time -- 76d3d74 bumped pyproject.toml to 0.6.0 after the close in the same integrate; re-synced with the shipped propagator (c34f9af, 35 passed, ruff clean); SKIPPED-TIER: BDD (7 @manual scenarios, no runner, needs a live notmuch db); ROADMAP drained, needs a handoff [id:bed9,0387] (id:bed9,0387)
+
 ## v0.6.0 -- 2026-11-03
 
 - id:bed9 shipped tools/sync-version.py (release_hook propagator) + tests; version drift re-synced, 35 passed (id:bed9)
