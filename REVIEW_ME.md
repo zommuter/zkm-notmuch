@@ -56,4 +56,4 @@ Max ~10 open boxes; the reviewer prunes resolved ones each review turn.
   into `docs/ledger-notes/9023.md` would clear all three at once; I left it alone because
   rewriting an adopted inbound access item's text is your call, not a reviewer's.
 
-- [ ] **44 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-11-03; ids: id:ddb9, id:ba95, id:c56a, id:cb9e, id:4ac9, id:c074, id:e839, id:6d7e, id:de8d, id:abe7, id:47d7, id:d782, id:2d17, id:678e; 32 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
+- [ ] **57 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-11-03; ids: id:ddb9, id:8206, id:9023, id:2d17, id:a760, id:ba95, id:c074, id:e839, id:6d7e, id:de8d, id:abe7, id:47d7, id:d782, id:95b7, id:a78a, id:678e; 38 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
