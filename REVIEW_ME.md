@@ -19,3 +19,5 @@ Max ~10 open boxes; the reviewer prunes resolved ones each review turn.
   `uv sync --extra dev` throughout (which also needs
   `tests/test_roadmap_specs.py::test_0eb9_docs_do_not_instruct_extra_dev` rewritten
   the other way round).
+
+- [ ] **44 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-11-03; ids: id:ddb9, id:ba95, id:c56a, id:cb9e, id:4ac9, id:c074, id:e839, id:6d7e, id:de8d, id:abe7, id:47d7, id:d782, id:2d17, id:678e; 32 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
