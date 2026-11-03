@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.5.0 -- 2026-11-03
+
+- id:0387: plugin.yaml x2 and PLUGIN_VERSION synced to 0.4.2 (pyproject value); 34 passed (id:0387)
+
 ## v0.4.2 -- 2026-11-03
 
 - review: id:0eb9 verified green (diff exactly as specced, no superset); found v0.4.1 bump reached only pyproject.toml, leaving plugin.yaml x2 + PLUGIN_VERSION at 0.4.0 and test_version_sync_across_declaration_sites RED since 2026-10-23 -- promoted [ROUTINE] id:0387; contract pointer v26->v28; 33 passed / 1 failed, BDD tier wholly @manual; 2 new REVIEW_ME boxes + inbox routed:7b8d (id:0eb9,0387)
