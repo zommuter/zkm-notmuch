@@ -20,7 +20,7 @@ import frontmatter as _frontmatter
 from zkm.amendments import apply_queue, emit_set
 
 PLUGIN_NAME = "notmuch"
-PLUGIN_VERSION = "0.4.2"
+PLUGIN_VERSION = "0.5.1"
 
 _SENTINEL = object()  # distinguish "key absent" from "key present but falsy"
 
