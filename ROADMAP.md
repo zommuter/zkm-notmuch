@@ -6,7 +6,7 @@ checkboxes; only the reviewer adds, removes, or re-scopes items.
 
 ## Items
 
-- [ ] [ROUTINE] Collapse the duplicated `dev` dependency declaration into one <!-- id:0eb9 -->
+- [x] [ROUTINE] Collapse the duplicated `dev` dependency declaration into one <!-- id:0eb9 -->
   - **Problem**: `pyproject.toml` declares dev deps twice -- `[project.optional-dependencies]
     dev = [pytest>=8, ruff>=0.4]` and `[dependency-groups] dev = [pytest>=9.0.3]`. `uv sync`
     installs only the group, so a fresh dev env has NO venv-pinned `ruff` and the documented
