@@ -6,7 +6,7 @@ checkboxes; only the reviewer adds, removes, or re-scopes items.
 
 ## Items
 
-- [ ] [ROUTINE] Re-sync the version across all four declaration sites after the v0.4.1 bump <!-- id:0387 -->
+- [x] [ROUTINE] Re-sync the version across all four declaration sites after the v0.4.1 bump <!-- id:0387 -->
   - **Problem**: `chore(release): v0.4.1` (240bfe2, the relay integrator's `version-bump.sh`)
     edited `pyproject.toml` + `uv.lock` only. The repo declares its version at FOUR sites
     (ARCHITECTURE.md D5 / `tests/test_consistency.py` docstring): `pyproject.toml` (now
