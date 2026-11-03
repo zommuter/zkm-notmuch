@@ -19,3 +19,41 @@ Max ~10 open boxes; the reviewer prunes resolved ones each review turn.
   `uv sync --extra dev` throughout (which also needs
   `tests/test_roadmap_specs.py::test_0eb9_docs_do_not_instruct_extra_dev` rewritten
   the other way round).
+  **UPDATE 2026-11-03 (reviewer): this already SHIPPED unconfirmed.** The box asked for a
+  confirm-or-invert "before an executor picks the item up"; the item carried no
+  `@owner-gated` marker, so nothing stopped dispatch, and commit d99034a (2026-10-23)
+  landed the group-survives interpretation. Verified this review: the diff is exactly what
+  the spec authorized and no superset of it (`[project.optional-dependencies]` dropped,
+  `[dependency-groups] dev = [pytest>=9.0.3, ruff>=0.4]`, `uv.lock` regenerated and
+  self-consistent, README/CLAUDE.md on plain `uv sync`, all three `0eb9` specs green).
+  The question is unchanged, but inverting now costs a revert plus a doc and spec rewrite
+  rather than a spec edit, and the published `dev` extra is gone from `zkm-notmuch`
+  metadata as of v0.4.1. **Durable lesson, worth a relay-side item if you agree:** a
+  judgment call stated only in a REVIEW_ME box and in the item's prose is not a dispatch
+  gate; it needs an `@owner-gated` marker on the ROADMAP line to actually hold an executor.
+
+- [ ] **Version bumps do not reach three of this repo's four version sites** (id:0387)
+  `chore(release): v0.4.1` (240bfe2, the relay integrator's `version-bump.sh`) edited
+  `pyproject.toml` + `uv.lock` and nothing else, leaving `plugin.yaml`,
+  `src/zkm_notmuch/plugin.yaml` and `convert.py:23 PLUGIN_VERSION` at `0.4.0`. The repo's
+  own green regression guard
+  `tests/test_consistency.py::test_version_sync_across_declaration_sites` has been RED
+  since then (measured 2026-11-03: `33 passed, 1 failed`), and the plugin reports `0.4.0`
+  to core while the wheel metadata says `0.4.1`. ROADMAP `id:0387` fixes the current
+  drift; the DURABLE fix is a `release_hook = "<cmd>"` in this repo's
+  `[repos.zkm-notmuch]` block of `~/.config/relay/relay.toml`, which `version-bump.sh`
+  runs after the manifest edit and whose printed paths land in the same bump commit
+  (relay conventions.md, routed:bd37). I did not write that key: it lives outside this
+  repo and the command text is your call. Filed to the cross-project inbox 2026-11-03.
+
+- [ ] **The inbound `id:9023` TODO line is 1292 chars and trips three conformance rules**
+  `TODO.md:4` was adopted verbatim from `routed:41c7` and now reports
+  `length-unshrinkable` (1292 chars against a 500 budget; the shrinker REFUSES it, so
+  nothing will ever compact it automatically), `shape-new` (807 chars of prose, id:2d17)
+  and `grammar-item-title-long` (1189 chars of title against ~200). All three are that one
+  line. It is `[INPUT - access] @manual` and correctly parked, so this blocks nothing, but
+  it is the repo's only TODO item and it is unreadable. Splitting the operational detail
+  into `docs/ledger-notes/9023.md` would clear all three at once; I left it alone because
+  rewriting an adopted inbound access item's text is your call, not a reviewer's.
+
+- [ ] **44 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-11-03; ids: id:ddb9, id:ba95, id:c56a, id:cb9e, id:4ac9, id:c074, id:e839, id:6d7e, id:de8d, id:abe7, id:47d7, id:d782, id:2d17, id:678e; 32 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
