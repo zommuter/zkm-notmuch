@@ -206,3 +206,7 @@ review: id:0387 verified green (3 version literals only, no test touched, no sup
 Worked id:bed9 -- shipped tools/sync-version.py (reads pyproject.toml project.version, rewrites plugin.yaml, src/zkm_notmuch/plugin.yaml and PLUGIN_VERSION in convert.py, prints each changed repo-relative path, idempotent, ignores the two release_hook positional args, never writes pyproject.toml) plus tests/test_sync_version.py; ran it once so the two consistency guards are green again (35 passed with PYTHONPATH=src, ruff clean on new files). Owner still needs to record the release_hook command `python3 tools/sync-version.py` in ~/.config/relay/relay.toml.
 Friction: ruff flagged shebang/executable-bit and subprocess check= on first pass; fixed. Context-budget check not run (short unit).
 refactor: none needed -- new standalone script, nothing existing to clean up.
+
+## 2026-11-03 14:12 -- executor (sonnet, relay-loop)
+
+id:bed9 shipped tools/sync-version.py (release_hook propagator) + tests; version drift re-synced, 35 passed [id:bed9]
