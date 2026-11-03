@@ -182,3 +182,9 @@ review window relay-ckpt-20260711-1331..HEAD (28 commits, 11 files, +174/-26). i
 ## 2026-11-03 12:33 -- reviewer (claude-opus-5, fable-standin, relay-loop)
 
 review: id:0eb9 verified green (diff exactly as specced, no superset); found v0.4.1 bump reached only pyproject.toml, leaving plugin.yaml x2 + PLUGIN_VERSION at 0.4.0 and test_version_sync_across_declaration_sites RED since 2026-10-23 -- promoted [ROUTINE] id:0387; contract pointer v26->v28; 33 passed / 1 failed, BDD tier wholly @manual; 2 new REVIEW_ME boxes + inbox routed:7b8d [id:0eb9,0387]
+
+## 2026-11-03 -- executor (sonnet)
+
+Worked id:0387 -- moved plugin.yaml, src/zkm_notmuch/plugin.yaml and convert.py PLUGIN_VERSION from 0.4.0 to 0.4.2 (pyproject.toml's current value; it had advanced past the 0.4.1 named in the item).
+Friction: the venv's editable install resolves zkm_notmuch to the main checkout, so pytest in a worktree imports the stale convert.py and stays RED; verified with PYTHONPATH=src (34 passed).
+refactor: none needed -- three one-line version literals.
