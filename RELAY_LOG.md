@@ -188,3 +188,7 @@ review: id:0eb9 verified green (diff exactly as specced, no superset); found v0.
 Worked id:0387 -- moved plugin.yaml, src/zkm_notmuch/plugin.yaml and convert.py PLUGIN_VERSION from 0.4.0 to 0.4.2 (pyproject.toml's current value; it had advanced past the 0.4.1 named in the item).
 Friction: the venv's editable install resolves zkm_notmuch to the main checkout, so pytest in a worktree imports the stale convert.py and stays RED; verified with PYTHONPATH=src (34 passed).
 refactor: none needed -- three one-line version literals.
+
+## 2026-11-03 13:36 -- executor (sonnet, relay-loop)
+
+id:0387: plugin.yaml x2 and PLUGIN_VERSION synced to 0.4.2 (pyproject value); 34 passed [id:0387]
