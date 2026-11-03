@@ -170,3 +170,7 @@ refactor: none needed -- config-only change.
 ## 2026-10-26 12:05 -- reconcile (auto/human, non-strong by design -- id:c500)
 
 reconcile integrate: chore: id:0eb9: declare dev deps once in [dependency-groups] dev (pytest, ruff); drop dev extra
+
+## 2026-11-03 11:41 -- executor (sonnet, relay-loop)
+
+id:0eb9 already landed on main (37c55f4); the three 0eb9 tests pass; no new commit. Driver should tick the box. [id:0eb9]
