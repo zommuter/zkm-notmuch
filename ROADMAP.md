@@ -6,7 +6,7 @@ checkboxes; only the reviewer adds, removes, or re-scopes items.
 
 ## Items
 
-- [ ] [ROUTINE] Ship `tools/sync-version.py` so a bump can propagate to all four version sites <!-- id:bed9 -->
+- [x] [ROUTINE] Ship `tools/sync-version.py` so a bump can propagate to all four version sites <!-- id:bed9 -->
   - **Problem (measured this review, not predicted)**: `id:0387` synced the three secondary
     sites to `0.4.2` in `a22cb2d` (13:36:08, suite 34 passed), and 25 seconds later the SAME
     integrate ran `version-bump.sh` in `d1a1238` (`chore(release): v0.5.0`, 13:36:33), which
